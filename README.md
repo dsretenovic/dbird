@@ -1,7 +1,7 @@
 # dbird
 
-[![CI](https://github.com/leduftw/dbird/actions/workflows/playbook.yml/badge.svg)](https://github.com/leduftw/dbird/actions/workflows/playbook.yml)
-[![Latest release](https://img.shields.io/github/v/release/leduftw/dbird)](https://github.com/leduftw/dbird/releases/latest)
+[![CI](https://github.com/dsretenovic/dbird/actions/workflows/playbook.yml/badge.svg)](https://github.com/dsretenovic/dbird/actions/workflows/playbook.yml)
+[![Latest release](https://img.shields.io/github/v/release/dsretenovic/dbird)](https://github.com/dsretenovic/dbird/releases/latest)
 
 A fully playable terminal recreation of the classic Flappy Bird game.
 
@@ -16,14 +16,14 @@ The minimum terminal size is 36 columns by 20 rows. A window at least 36 rows ta
 
 ### Download a prebuilt binary
 
-Every release ships executables for macOS, Linux and Windows, each for both Arm and Intel/AMD chips, with stable names such as `dbird-macos-arm64.zip` or `dbird-linux-x64.tar.gz`. Grab the archive for your platform from the [latest release](https://github.com/leduftw/dbird/releases/latest), extract it, and run `dbird` from a terminal — no Rust toolchain required. On Linux, audio uses ALSA (`libasound2`), which desktop distributions ship by default. If macOS Gatekeeper blocks a browser-downloaded binary, clear the quarantine flag with `xattr -d com.apple.quarantine dbird`.
+Every release ships executables for macOS, Linux and Windows, each for both Arm and Intel/AMD chips, with stable names such as `dbird-macos-arm64.zip` or `dbird-linux-x64.tar.gz`. Grab the archive for your platform from the [latest release](https://github.com/dsretenovic/dbird/releases/latest), extract it, and run `dbird` from a terminal — no Rust toolchain required. On Linux, audio uses ALSA (`libasound2`), which desktop distributions ship by default. If macOS Gatekeeper blocks a browser-downloaded binary, clear the quarantine flag with `xattr -d com.apple.quarantine dbird`.
 
-Each release also lists every file's checksum in `SHA256SUMS` and carries a signed record of how it was built, which `gh attestation verify <file> --repo leduftw/dbird` checks.
+Each release also lists every file's checksum in `SHA256SUMS` and carries a signed record of how it was built, which `gh attestation verify <file> --repo dsretenovic/dbird` checks. A release published before the account was renamed from `leduftw` on 2026-12-13 was built under that name, so check it with `--repo leduftw/dbird`.
 
 ### Run from source
 
 ```sh
-git clone https://github.com/leduftw/dbird.git
+git clone https://github.com/dsretenovic/dbird.git
 cd dbird
 cargo run --release
 ```
@@ -34,7 +34,7 @@ Install with a package manager:
 
 ```sh
 cargo install dbird                 # crates.io, any platform with Rust
-brew install leduftw/tap/dbird      # Homebrew on macOS or Linux
+brew install dsretenovic/tap/dbird      # Homebrew on macOS or Linux
 winget install leduftw.dbird        # Windows
 ```
 
@@ -43,11 +43,11 @@ Each release is submitted to Microsoft's moderated WinGet repository, so a new v
 Or use the one-line installer, which picks the build for your machine, checks it against the release's `SHA256SUMS` and installs it without `sudo`:
 
 ```sh
-curl -fsSL https://github.com/leduftw/dbird/releases/latest/download/dbird-installer.sh | sh
+curl -fsSL https://github.com/dsretenovic/dbird/releases/latest/download/dbird-installer.sh | sh
 ```
 
 ```powershell
-irm https://github.com/leduftw/dbird/releases/latest/download/dbird-installer.ps1 | iex
+irm https://github.com/dsretenovic/dbird/releases/latest/download/dbird-installer.ps1 | iex
 ```
 
 Set `DBIRD_VERSION` to install a specific version or `DBIRD_INSTALL_DIR` to choose the destination. If the destination isn't on `PATH`, the installer prints the line to add.
@@ -55,7 +55,7 @@ Set `DBIRD_VERSION` to install a specific version or `DBIRD_INSTALL_DIR` to choo
 Or install the latest development version directly from GitHub:
 
 ```sh
-cargo install --locked --git https://github.com/leduftw/dbird.git
+cargo install --locked --git https://github.com/dsretenovic/dbird.git
 dbird
 ```
 
@@ -65,7 +65,7 @@ dbird
 dbird update                        # or: dbird upgrade
 ```
 
-`dbird update` checks for a newer release and installs it the same way dbird was installed: `brew upgrade leduftw/tap/dbird` for Homebrew, `winget upgrade --id leduftw.dbird` for WinGet, `cargo install dbird --locked` for Cargo, and the one-line installer again, into the same folder, for everything else. A new version reaches WinGet only after Microsoft's review, so until it does, `dbird update` says the release isn't on WinGet yet. A binary built with `cargo build` isn't updated this way; pull and rebuild it instead.
+`dbird update` checks for a newer release and installs it the same way dbird was installed: `brew upgrade dsretenovic/tap/dbird` for Homebrew, `winget upgrade --id leduftw.dbird` for WinGet, `cargo install dbird --locked` for Cargo, and the one-line installer again, into the same folder, for everything else. A new version reaches WinGet only after Microsoft's review, so until it does, `dbird update` says the release isn't on WinGet yet. A binary built with `cargo build` isn't updated this way; pull and rebuild it instead.
 
 ## Usage
 
@@ -104,14 +104,14 @@ The two modes keep independent best scores. Offline mode continues to use the lo
 
 Connectivity never selects a mode automatically. Internet availability can change during a run, and sending a public username and score should remain a deliberate choice.
 
-The official leaderboard is hosted at [`dbird-leaderboard.leduftw.workers.dev`](https://dbird-leaderboard.leduftw.workers.dev/v1/leaderboard) and is configured automatically in normal builds. The Cloudflare Workers + D1 service lives in [`leaderboard/`](https://github.com/leduftw/dbird/tree/main/leaderboard). Set `DBIRD_LEADERBOARD_URL` only to override the official service for local development or staging:
+The official leaderboard is hosted at [`dbird-leaderboard.leduftw.workers.dev`](https://dbird-leaderboard.leduftw.workers.dev/v1/leaderboard) and is configured automatically in normal builds. The Cloudflare Workers + D1 service lives in [`leaderboard/`](https://github.com/dsretenovic/dbird/tree/main/leaderboard). Set `DBIRD_LEADERBOARD_URL` only to override the official service for local development or staging:
 
 ```sh
 DBIRD_LEADERBOARD_URL=http://127.0.0.1:8787 \
   cargo run --release -- --online BirdPlayer
 ```
 
-See the [leaderboard deployment guide](https://github.com/leduftw/dbird/blob/main/leaderboard/README.md) for local development, deployment, cost notes, and the API's security boundary.
+See the [leaderboard deployment guide](https://github.com/dsretenovic/dbird/blob/main/leaderboard/README.md) for local development, deployment, cost notes, and the API's security boundary.
 
 ### Gameplay telemetry
 

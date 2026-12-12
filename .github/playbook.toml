@@ -1,4 +1,4 @@
-# Facts about dbird for leduftw/playbook. Everything else comes from the playbook.
+# Facts about dbird for dsretenovic/playbook. Everything else comes from the playbook.
 name = "dbird"
 published = true
 
@@ -28,3 +28,7 @@ channels = ["homebrew", "winget", "installers", "crates-io"]
 
 [release.homebrew]
 desc = "Fully playable terminal recreation of the classic Flappy Bird game"
+
+# The ID dbird was first published under on WinGet.
+[release.winget]
+id = "leduftw.dbird"

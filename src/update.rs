@@ -11,11 +11,11 @@ use std::path::{Path, PathBuf};
 use std::process::{Command, ExitCode};
 use std::time::Duration;
 
-const LATEST_RELEASE: &str = "https://github.com/leduftw/dbird/releases/latest";
+const LATEST_RELEASE: &str = "https://github.com/dsretenovic/dbird/releases/latest";
 const INSTALLER_SH: &str =
-    "https://github.com/leduftw/dbird/releases/latest/download/dbird-installer.sh";
+    "https://github.com/dsretenovic/dbird/releases/latest/download/dbird-installer.sh";
 const INSTALLER_PS1: &str =
-    "https://github.com/leduftw/dbird/releases/latest/download/dbird-installer.ps1";
+    "https://github.com/dsretenovic/dbird/releases/latest/download/dbird-installer.ps1";
 /// Where a version's WinGet manifest appears once Microsoft has accepted it.
 const WINGET_MANIFESTS: &str =
     "https://raw.githubusercontent.com/microsoft/winget-pkgs/master/manifests/l/leduftw/dbird";
@@ -99,7 +99,7 @@ pub fn plan(channel: &Channel, windows: bool) -> Option<Plan> {
         Channel::Homebrew => Some(plan(
             "Homebrew",
             "brew",
-            &["upgrade", "leduftw/tap/dbird"],
+            &["upgrade", "dsretenovic/tap/dbird"],
             None,
             false,
         )),
@@ -152,7 +152,7 @@ pub fn parse_version(text: &str) -> Option<(u64, u64, u64)> {
 }
 
 /// The version that GitHub's `releases/latest` redirect points at, from its
-/// `Location` header, such as `https://github.com/leduftw/dbird/releases/tag/v1.4.0`.
+/// `Location` header, such as `https://github.com/dsretenovic/dbird/releases/tag/v1.4.0`.
 pub fn version_from_location(location: &str) -> Option<String> {
     let version = location.rsplit_once("/releases/tag/v")?.1;
     parse_version(version).map(|_| version.to_owned())
@@ -495,7 +495,7 @@ mod tests {
         };
         assert_eq!(
             command(Channel::Homebrew, false),
-            ("brew upgrade leduftw/tap/dbird".into(), false)
+            ("brew upgrade dsretenovic/tap/dbird".into(), false)
         );
         assert_eq!(
             command(Channel::WinGet, true),
@@ -599,12 +599,12 @@ exit 22"#,
     #[test]
     fn the_latest_release_comes_from_the_redirect() {
         assert_eq!(
-            version_from_location("https://github.com/leduftw/dbird/releases/tag/v1.4.0")
+            version_from_location("https://github.com/dsretenovic/dbird/releases/tag/v1.4.0")
                 .as_deref(),
             Some("1.4.0")
         );
         assert_eq!(
-            version_from_location("https://github.com/leduftw/dbird/releases"),
+            version_from_location("https://github.com/dsretenovic/dbird/releases"),
             None
         );
         assert_eq!(version_from_location(""), None);
