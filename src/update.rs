@@ -18,10 +18,10 @@ const INSTALLER_PS1: &str =
     "https://github.com/dsretenovic/dbird/releases/latest/download/dbird-installer.ps1";
 /// Where a version's WinGet manifest appears once Microsoft has accepted it.
 const WINGET_MANIFESTS: &str =
-    "https://raw.githubusercontent.com/microsoft/winget-pkgs/master/manifests/l/leduftw/dbird";
+    "https://raw.githubusercontent.com/microsoft/winget-pkgs/master/manifests/d/dsretenovic/dbird";
 /// The folder WinGet keeps dbird in, for one user, for the whole machine or
 /// under a root set in its settings. Those roots can be anywhere.
-const WINGET_FOLDER: &str = "leduftw.dbird_Microsoft.Winget.Source_8wekyb3d8bbwe";
+const WINGET_FOLDER: &str = "dsretenovic.dbird_Microsoft.Winget.Source_8wekyb3d8bbwe";
 const USER_AGENT: &str = concat!("dbird/", env!("CARGO_PKG_VERSION"));
 const REQUEST_TIMEOUT: Duration = Duration::from_secs(10);
 
@@ -106,7 +106,7 @@ pub fn plan(channel: &Channel, windows: bool) -> Option<Plan> {
         Channel::WinGet => Some(plan(
             "WinGet",
             "winget",
-            &["upgrade", "--id", "leduftw.dbird"],
+            &["upgrade", "--id", "dsretenovic.dbird"],
             None,
             true,
         )),
@@ -278,7 +278,9 @@ fn latest_version(agent: &ureq::Agent) -> Result<String, String> {
 
 fn on_winget(agent: &ureq::Agent, version: &str) -> Result<bool, String> {
     let response = agent
-        .get(format!("{WINGET_MANIFESTS}/{version}/leduftw.dbird.yaml"))
+        .get(format!(
+            "{WINGET_MANIFESTS}/{version}/dsretenovic.dbird.yaml"
+        ))
         .header("User-Agent", USER_AGENT)
         .call()
         .map_err(|error| error.to_string())?;
@@ -396,7 +398,7 @@ mod tests {
             // winget install --location puts dbird straight into the folder.
             r"D:\tools\dbird.exe",
             r"C:\Users\me\AppData\Local\Microsoft\WinGet\Packages\another.package\dbird.exe",
-            r"C:\Program Files\WinGet\Packages\leduftw.dbird_Microsoft.Winget.Source_8wekyb3d8bbwe.old\dbird.exe",
+            r"C:\Program Files\WinGet\Packages\dsretenovic.dbird_Microsoft.Winget.Source_8wekyb3d8bbwe.old\dbird.exe",
         ] {
             assert!(
                 matches!(Channel::of(Path::new(path), None), Channel::Installer(_)),
@@ -499,7 +501,7 @@ mod tests {
         );
         assert_eq!(
             command(Channel::WinGet, true),
-            ("winget upgrade --id leduftw.dbird".into(), true)
+            ("winget upgrade --id dsretenovic.dbird".into(), true)
         );
         assert_eq!(
             command(Channel::Cargo, false),

@@ -24,11 +24,11 @@ stack = "rust"
 apt = ["libasound2-dev"]
 # Lets a release build point at another leaderboard without a code change.
 build-variables = ["DBIRD_LEADERBOARD_URL"]
-channels = ["homebrew", "winget", "installers", "crates-io"]
+# WinGet is out until Microsoft accepts dsretenovic.dbird, the ID dbird moved to
+# from leduftw.dbird. A new ID's first version is a manual submission, and a
+# release can't pass its checks before that. Then put "winget" back after
+# "homebrew"; the next release updates it.
+channels = ["homebrew", "installers", "crates-io"]
 
 [release.homebrew]
 desc = "Fully playable terminal recreation of the classic Flappy Bird game"
-
-# The ID dbird was first published under on WinGet.
-[release.winget]
-id = "leduftw.dbird"

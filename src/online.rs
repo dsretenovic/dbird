@@ -23,7 +23,7 @@ use crate::telemetry::{Consent, Run, RunQueue};
 const PROFILE_VERSION: u8 = 1;
 const PROFILE_DIRECTORY: &str = "online";
 const ENDPOINT_ENVIRONMENT: &str = "DBIRD_LEADERBOARD_URL";
-const OFFICIAL_ENDPOINT: &str = "https://dbird-leaderboard.leduftw.workers.dev";
+const OFFICIAL_ENDPOINT: &str = "https://dbird-leaderboard.dsretenovic.workers.dev";
 const REQUEST_TIMEOUT: Duration = Duration::from_secs(4);
 const RESPONSE_LIMIT: u64 = 64 * 1024;
 const CREDENTIAL_BYTES: usize = 32;

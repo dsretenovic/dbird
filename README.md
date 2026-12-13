@@ -34,11 +34,11 @@ Install with a package manager:
 
 ```sh
 cargo install dbird                 # crates.io, any platform with Rust
-brew install dsretenovic/tap/dbird      # Homebrew on macOS or Linux
-winget install leduftw.dbird        # Windows
+brew install dsretenovic/tap/dbird  # Homebrew on macOS or Linux
+winget install dsretenovic.dbird    # Windows
 ```
 
-Each release is submitted to Microsoft's moderated WinGet repository, so a new version can take a while to appear there.
+Each release is submitted to Microsoft's moderated WinGet repository, so a new version can take a while to appear there. On WinGet, dbird moved from `leduftw.dbird` to `dsretenovic.dbird` with version 1.5.1, and the old ID gets no new versions. To move an install, run `winget uninstall leduftw.dbird`, then `winget install dsretenovic.dbird`.
 
 Or use the one-line installer, which picks the build for your machine, checks it against the release's `SHA256SUMS` and installs it without `sudo`:
 
@@ -65,7 +65,7 @@ dbird
 dbird update                        # or: dbird upgrade
 ```
 
-`dbird update` checks for a newer release and installs it the same way dbird was installed: `brew upgrade dsretenovic/tap/dbird` for Homebrew, `winget upgrade --id leduftw.dbird` for WinGet, `cargo install dbird --locked` for Cargo, and the one-line installer again, into the same folder, for everything else. A new version reaches WinGet only after Microsoft's review, so until it does, `dbird update` says the release isn't on WinGet yet. A binary built with `cargo build` isn't updated this way; pull and rebuild it instead.
+`dbird update` checks for a newer release and installs it the same way dbird was installed: `brew upgrade dsretenovic/tap/dbird` for Homebrew, `winget upgrade --id dsretenovic.dbird` for WinGet, `cargo install dbird --locked` for Cargo, and the one-line installer again, into the same folder, for everything else. A new version reaches WinGet only after Microsoft's review, so until it does, `dbird update` says the release isn't on WinGet yet. A binary built with `cargo build` isn't updated this way; pull and rebuild it instead.
 
 ## Usage
 
@@ -104,7 +104,7 @@ The two modes keep independent best scores. Offline mode continues to use the lo
 
 Connectivity never selects a mode automatically. Internet availability can change during a run, and sending a public username and score should remain a deliberate choice.
 
-The official leaderboard is hosted at [`dbird-leaderboard.leduftw.workers.dev`](https://dbird-leaderboard.leduftw.workers.dev/v1/leaderboard) and is configured automatically in normal builds. The Cloudflare Workers + D1 service lives in [`leaderboard/`](https://github.com/dsretenovic/dbird/tree/main/leaderboard). Set `DBIRD_LEADERBOARD_URL` only to override the official service for local development or staging:
+The official leaderboard is hosted at [`dbird-leaderboard.dsretenovic.workers.dev`](https://dbird-leaderboard.dsretenovic.workers.dev/v1/leaderboard) and is configured automatically in normal builds. The Cloudflare Workers + D1 service lives in [`leaderboard/`](https://github.com/dsretenovic/dbird/tree/main/leaderboard). Set `DBIRD_LEADERBOARD_URL` only to override the official service for local development or staging:
 
 ```sh
 DBIRD_LEADERBOARD_URL=http://127.0.0.1:8787 \

@@ -2,7 +2,7 @@
 
 This directory contains the optional global leaderboard API, implemented as a Cloudflare Worker backed by D1. The Rust client talks to a small HTTP contract, so the backend can be replaced later without changing game or UI code.
 
-Production runs at [`dbird-leaderboard.leduftw.workers.dev`](https://dbird-leaderboard.leduftw.workers.dev). The D1 database ID in `wrangler.jsonc` is public configuration, not a credential; deployment still requires an authorized Cloudflare account.
+Production runs at [`dbird-leaderboard.dsretenovic.workers.dev`](https://dbird-leaderboard.dsretenovic.workers.dev). The D1 database ID in `wrangler.jsonc` is public configuration, not a credential; deployment still requires an authorized Cloudflare account.
 
 ## Why Cloudflare Workers + D1
 
@@ -42,7 +42,7 @@ After authenticating with `npx wrangler login`, apply any new migrations and dep
 ```sh
 npm run db:remote
 npm run deploy
-curl https://dbird-leaderboard.leduftw.workers.dev/health
+curl https://dbird-leaderboard.dsretenovic.workers.dev/health
 ```
 
 Apply the migrations before deploying the Worker, then deploy the Worker before releasing the telemetry-enabled game. Deploying also schedules the daily cleanup of old telemetry from [`wrangler.jsonc`](wrangler.jsonc).
