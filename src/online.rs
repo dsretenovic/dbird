@@ -383,7 +383,9 @@ impl OnlineSession {
 
     fn apply_snapshot(&mut self, snapshot: ApiSnapshot) -> Result<(), OnlineError> {
         self.profile.username = snapshot.player.username.clone();
-        self.profile.cached_high_score = self.profile.cached_high_score.max(snapshot.player.score);
+        // The service is the source of truth: when its leaderboard starts over,
+        // the cached best drops with it, so the player's next score counts again.
+        self.profile.cached_high_score = snapshot.player.score;
         if self.profile.pending_high_score <= self.profile.cached_high_score {
             self.profile.pending_high_score = 0;
         }
@@ -837,6 +839,39 @@ mod tests {
         assert_eq!(stored.cached_high_score, 0);
         assert_eq!(stored.pending_high_score, 27);
         assert_eq!(session.high_score(), 27);
+        assert_eq!(session.view().status, SyncStatus::Queued);
+    }
+
+    #[test]
+    fn a_leaderboard_that_starts_over_lowers_the_cached_best() {
+        let directory = TestDirectory::new();
+        let path = directory.0.join("player.json");
+        let username = Username::parse("ResetBird").expect("valid username");
+        let mut session = OnlineSession::connect_at(
+            username.clone(),
+            "http://127.0.0.1:9".into(),
+            path.clone(),
+            None,
+        )
+        .expect("create online session");
+        session.profile.cached_high_score = 58;
+
+        session
+            .apply_snapshot(ApiSnapshot {
+                player: ApiPlayer {
+                    username: "ResetBird".into(),
+                    score: 0,
+                    rank: None,
+                },
+                leaderboard: Vec::new(),
+            })
+            .expect("apply snapshot");
+
+        let stored = StoredProfile::load_or_create(&path, &username).expect("reload profile");
+        assert_eq!(stored.cached_high_score, 0);
+        assert_eq!(session.high_score(), 0);
+        session.submit(30).expect("queue score");
+        assert_eq!(session.high_score(), 30);
         assert_eq!(session.view().status, SyncStatus::Queued);
     }
 
