@@ -25,10 +25,9 @@ apt = ["libasound2-dev"]
 # Lets a release build point at another leaderboard without a code change.
 build-variables = ["DBIRD_LEADERBOARD_URL"]
 # WinGet is out until Microsoft accepts dsretenovic.dbird, the ID dbird moved to
-# from leduftw.dbird. A new ID's first version is a manual submission, and a
-# release can't pass its checks before that.
-# Then put "winget" back after "homebrew", and if a release newer than the
-# version Microsoft accepted is out, run: gh workflow run playbook.yml --ref main
+# from leduftw.dbird, in microsoft/winget-pkgs#505595. A release can't pass its
+# checks before the new ID exists. Then put "winget" back after "homebrew" and
+# run: gh workflow run playbook.yml --ref main
 channels = ["homebrew", "installers", "crates-io"]
 
 [release.homebrew]

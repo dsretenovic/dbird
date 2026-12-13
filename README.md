@@ -38,7 +38,7 @@ brew install dsretenovic/tap/dbird  # Homebrew on macOS or Linux
 winget install dsretenovic.dbird    # Windows
 ```
 
-Each release is submitted to Microsoft's moderated WinGet repository, so a new version can take a while to appear there. On WinGet, dbird moved from `leduftw.dbird` to `dsretenovic.dbird` with version 1.5.1, and the old ID gets no new versions. To move an install, run `winget uninstall leduftw.dbird`, then `winget install dsretenovic.dbird`.
+Each release is submitted to Microsoft's moderated WinGet repository, so a new version can take a while to appear there. On WinGet, dbird's ID changed from `leduftw.dbird` to `dsretenovic.dbird`, and the old ID gets no versions after 1.5.0. To move an install, run `winget uninstall leduftw.dbird`, then `winget install dsretenovic.dbird`.
 
 Or use the one-line installer, which picks the build for your machine, checks it against the release's `SHA256SUMS` and installs it without `sudo`:
 
