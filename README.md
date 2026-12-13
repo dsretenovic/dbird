@@ -18,7 +18,7 @@ The minimum terminal size is 36 columns by 20 rows. A window at least 36 rows ta
 
 Every release ships executables for macOS, Linux and Windows, each for both Arm and Intel/AMD chips, with stable names such as `dbird-macos-arm64.zip` or `dbird-linux-x64.tar.gz`. Grab the archive for your platform from the [latest release](https://github.com/dsretenovic/dbird/releases/latest), extract it, and run `dbird` from a terminal — no Rust toolchain required. On Linux, audio uses ALSA (`libasound2`), which desktop distributions ship by default. If macOS Gatekeeper blocks a browser-downloaded binary, clear the quarantine flag with `xattr -d com.apple.quarantine dbird`.
 
-Each release also lists every file's checksum in `SHA256SUMS` and carries a signed record of how it was built, which `gh attestation verify <file> --repo dsretenovic/dbird` checks. A release published before the account was renamed from `leduftw` on 2026-12-13 was built under that name, so check it with `--repo leduftw/dbird`.
+Each release also lists every file's checksum in `SHA256SUMS` and carries a signed record of how it was built, which `gh attestation verify <file> --repo dsretenovic/dbird --signer-repo dsretenovic/playbook` checks. A release published before the account was renamed from `leduftw` on 2026-12-13 was built under that name, so check it with `--repo leduftw/dbird --signer-repo leduftw/playbook`.
 
 ### Run from source
 
