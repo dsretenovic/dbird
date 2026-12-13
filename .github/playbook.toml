@@ -24,11 +24,11 @@ stack = "rust"
 apt = ["libasound2-dev"]
 # Lets a release build point at another leaderboard without a code change.
 build-variables = ["DBIRD_LEADERBOARD_URL"]
-channels = ["homebrew", "winget", "installers", "crates-io"]
+# WinGet is out until Microsoft accepts dsretenovic.dbird, the ID dbird moved to
+# from leduftw.dbird, in microsoft/winget-pkgs#505595. A release can't pass its
+# checks before the new ID exists. Then put "winget" back after "homebrew" and
+# run: gh workflow run playbook.yml --ref main
+channels = ["homebrew", "installers", "crates-io"]
 
 [release.homebrew]
 desc = "Fully playable terminal recreation of the classic Flappy Bird game"
-
-# The ID dbird was first published under on WinGet.
-[release.winget]
-id = "leduftw.dbird"
