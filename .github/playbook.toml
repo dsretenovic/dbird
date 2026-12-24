@@ -31,5 +31,9 @@ build-variables = ["DBIRD_LEADERBOARD_URL"]
 # gh workflow run playbook.yml --ref main
 channels = ["homebrew", "installers", "crates-io"]
 
+[release.smoke]
+# dbird.exe carries the Visual C++ runtime (.cargo/config.toml), so it must not ask Windows for it.
+windows = ["! grep -qi vcruntime140 {bin}"]
+
 [release.homebrew]
 desc = "Fully playable terminal recreation of the classic Flappy Bird game"
